@@ -48,7 +48,7 @@ class ResConfigSettings(models.TransientModel):
     legacy_order_regex = fields.Char(
         string='Regex de órdenes legacy',
         config_parameter='wb_data_autoinvoice_legacy.order_regex',
-        default=r'^S0{3,4}\d{1,4}$',
+        default=r'^SO\d{1,7}$',
         help='Patrón para identificar un nombre de orden como candidato a Odoo 15. '
              'Por defecto matchea S00001..S09999. Las órdenes que matchean pero existen '
              'en Odoo 18 se tratan como locales (no legacy).',

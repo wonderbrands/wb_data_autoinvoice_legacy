@@ -268,7 +268,7 @@ class Odoo15Client(models.AbstractModel):
             domain=[('name', '=', name)],
             fields=[
                 'id', 'name', 'amount_total', 'amount_untaxed',
-                'date_order', 'state',
+                'date_order', 'state', 'invoice_status',
                 'partner_id', 'partner_invoice_id',
                 'invoice_ids', 'order_line',
                 'company_id', 'currency_id',
