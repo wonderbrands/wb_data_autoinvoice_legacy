@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_autoinvoice_legacy" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.autoinvoice.legacy</field>
+        <field name="model">res.config.settings</field>
+        <field eval="100" name="priority"/>
+        <field name="inherit_id" ref="wb_data_autoinvoice.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+
+            <!--
+                El módulo padre inyecta su bloque 'autoinvoice_settings' dentro del
+                app 'website'. Nos colgamos justo después, dentro del mismo app,
+                para que aparezca contiguo en la UI.
+            -->
+            <xpath expr="//block[@id='autoinvoice_settings']" position="after">
+
+                <block title="Bridge Odoo 15 Legacy"
+                       id="autoinvoice_legacy_bridge_settings"
+                       groups="base.group_system">
+
+                    <setting help="Activa la consulta read-only al Odoo 15 para órdenes que no existen localmente y matchean el patrón legacy.">
+                        <field name="legacy_bridge_enabled"/>
+                    </setting>
+
+                    <setting title="Conexión a Odoo 15"
+                             help="Credenciales del usuario read-only en Odoo 15. El cliente bloquea escrituras desde el código; defensivamente, el usuario remoto también debe ser read-only a nivel de permisos de Odoo 15."
+                             invisible="not legacy_bridge_enabled">
+                        <div class="content-group mt-2">
+                            <div class="row mt-1">
+                                <label class="col-lg-3 o_light_label" for="legacy_odoo15_url"/>
+                                <field name="legacy_odoo15_url" placeholder="https://odoo15.tudominio.com"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label class="col-lg-3 o_light_label" for="legacy_odoo15_db"/>
+                                <field name="legacy_odoo15_db"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label class="col-lg-3 o_light_label" for="legacy_odoo15_username"/>
+                                <field name="legacy_odoo15_username"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label class="col-lg-3 o_light_label" for="legacy_odoo15_password"/>
+                                <field name="legacy_odoo15_password" password="True"/>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-lg-12">
+                                    <button name="action_test_odoo15_connection"
+                                            type="object"
+                                            string="Probar conexión"
+                                            class="btn-secondary"
+                                            icon="fa-plug"/>
+                                </div>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting title="Detección de órdenes legacy"
+                             help="Qué nombres de orden se consideran candidatos a Odoo 15."
+                             invisible="not legacy_bridge_enabled">
+                        <div class="content-group mt-2">
+                            <div class="row mt-1">
+                                <label class="col-lg-3 o_light_label" for="legacy_order_regex"/>
+                                <field name="legacy_order_regex"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label class="col-lg-3 o_light_label" for="legacy_order_min_id"/>
+                                <field name="legacy_order_min_id"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting title="Fecha de cierre del bridge (sunset)"
+                             help="Tras esta fecha el bridge deja de atender solicitudes. Vacío = sin límite."
+                             invisible="not legacy_bridge_enabled">
+                        <div class="content-group mt-2">
+                            <div class="row mt-1">
+                                <label class="col-lg-3 o_light_label" for="legacy_bridge_end_date"/>
+                                <field name="legacy_bridge_end_date"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                </block>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

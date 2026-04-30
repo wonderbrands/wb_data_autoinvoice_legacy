@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_legacy_autoinvoice" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.legacy.autoinvoice</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_info']//group" position="inside">
+                <group string="Autofacturación Legacy (Odoo 15)" 
+                       name="group_legacy_autoinvoice" 
+                       invisible="not is_legacy_autoinvoice">
+                    
+                    <field name="is_legacy_autoinvoice" readonly="1"/>
+                    <field name="legacy_order_reference" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_out_invoice_list_inherit_legacy_autoinvoice" model="ir.ui.view">
+        <field name="name">account.move.list.inherit.legacy.autoinvoice</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="legacy_order_reference" optional="hide"/>
+                <field name="is_legacy_autoinvoice" optional="hide" widget="boolean_toggle" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_inherit_legacy_autoinvoice" model="ir.ui.view">
+        <field name="name">account.invoice.select.inherit.legacy.autoinvoice</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='cancel']" position="after">
+                <separator/>
+                <filter string="Es Autofactura Legacy" 
+                        name="filter_is_legacy_autoinvoice" 
+                        domain="[('is_legacy_autoinvoice', '=', True)]"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="legacy_order_reference" 
+                       string="Orden Legacy" 
+                       filter_domain="[('legacy_order_reference', 'ilike', self)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
