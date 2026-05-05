@@ -8,7 +8,7 @@
             <xpath expr="//page[@name='other_info']//group" position="inside">
                 <group string="Autofacturación Legacy (Odoo 15)" 
                        name="group_legacy_autoinvoice" 
-                       invisible="not is_legacy_autoinvoice">
+                       invisible="not is_legacy_autoinvoice and not legacy_order_reference">
                     
                     <field name="is_legacy_autoinvoice" readonly="1"/>
                     <field name="legacy_order_reference" readonly="1"/>
